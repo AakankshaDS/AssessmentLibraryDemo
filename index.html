@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MYP/DP Assessment Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDFAF6;
+    --white: #FFFFFF;
+    --ink: #1C1917;
+    --ink-muted: #6B6560;
+    --ink-light: #A8A29E;
+    --border: #E8E3DC;
+    --border-light: #F0EBE3;
+    --sage: #A8C5A0;
+    --sage-light: #E8F2E6;
+    --sky: #93C5D8;
+    --sky-light: #E0F0F7;
+    --peach: #F0B89A;
+    --peach-light: #FBF0EB;
+    --lavender: #B8A8D4;
+    --lavender-light: #F0ECFA;
+    --gold: #D4A853;
+    --gold-light: #FBF3E0;
+    --rose: #D4878A;
+    --rose-light: #FAEAEB;
+    --teal: #7DC4C0;
+    --teal-light: #E3F5F4;
+    --accent: #4A7C6F;
+    --accent-hover: #3A6A5E;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+    --shadow-lg: 0 12px 40px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.06);
+    --radius: 14px;
+    --radius-sm: 8px;
+    --radius-xs: 5px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 64px;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .logo-mark {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .logo-text {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-text span {
+    color: var(--accent);
+  }
+
+  .header-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+
+  .header-subtitle {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+
+  .header-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .search-wrap {
+    position: relative;
+    width: 280px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-light);
+    display: flex;
+    pointer-events: none;
+  }
+
+  .search-input {
+    width: 100%;
+    height: 38px;
+    padding: 0 12px 0 38px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(74,124,111,0.1);
+  }
+
+  .search-input::placeholder { color: var(--ink-light); }
+
+  .btn {
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: white;
+  }
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  /* ONBOARDING BANNER */
+  .onboarding-banner {
+    background: linear-gradient(135deg, #2D5A4F 0%, #3A7A6A 50%, #4A8C7C 100%);
+    color: white;
+    padding: 0 32px;
+    overflow: hidden;
+    max-height: 240px;
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s;
+  }
+
+  .onboarding-banner.collapsed {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .onboarding-inner {
+    padding: 24px 0;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .onboarding-title {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+  }
+
+  .onboarding-subtitle {
+    font-size: 13px;
+    opacity: 0.8;
+    margin-bottom: 18px;
+  }
+
+  .onboarding-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .onboarding-pill {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 20px;
+    padding: 5px 13px;
+    font-size: 12.5px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(4px);
+  }
+
+  .onboarding-pill .pill-icon { font-size: 13px; }
+
+  .onboarding-close {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .onboarding-close:hover { background: rgba(255,255,255,0.25); }
+
+  .onboarding-toggle {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: var(--sage-light);
+    border: 1px solid var(--sage);
+    color: var(--accent);
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .onboarding-toggle.show { display: flex; }
+
+  /* LAYOUT */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 64px);
+    gap: 0;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    background: var(--white);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 64px;
+    height: calc(100vh - 64px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .sidebar-header {
+    padding: 0 18px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 4px;
+  }
+
+  .sidebar-title {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .clear-btn {
+    font-size: 12px;
+    color: var(--accent);
+    cursor: pointer;
+    font-weight: 500;
+    background: none;
+    border: none;
+    padding: 2px 6px;
+    border-radius: 5px;
+    transition: background 0.15s;
+    display: none;
+  }
+  .clear-btn:hover { background: var(--sage-light); }
+  .clear-btn.visible { display: block; }
+
+  .filter-group {
+    padding: 12px 18px 4px;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .filter-group:last-child { border-bottom: none; }
+
+  .filter-label {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .filter-label .toggle-arrow {
+    font-size: 10px;
+    transition: transform 0.2s;
+    color: var(--ink-light);
+  }
+
+  .filter-label.collapsed .toggle-arrow { transform: rotate(-90deg); }
+
+  .filter-options {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 10px;
+    overflow: hidden;
+    max-height: 500px;
+    transition: max-height 0.25s ease;
+  }
+
+  .filter-options.collapsed { max-height: 0; padding-bottom: 0; }
+
+  .filter-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background 0.15s;
+    font-size: 13px;
+    color: var(--ink);
+  }
+
+  .filter-chip:hover { background: var(--cream); }
+  .filter-chip.selected { background: var(--sage-light); color: var(--accent); font-weight: 500; }
+
+  .filter-chip input[type="checkbox"] { display: none; }
+
+  .chip-box {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .filter-chip.selected .chip-box {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  .chip-check {
+    display: none;
+    color: white;
+    font-size: 10px;
+  }
+  .filter-chip.selected .chip-check { display: block; }
+
+  .filter-count {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--ink-light);
+    background: var(--border-light);
+    padding: 1px 6px;
+    border-radius: 20px;
+  }
+
+  /* MAIN */
+  .main {
+    padding: 24px 28px;
+  }
+
+  .main-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .results-info {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  .results-info strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .active-filter-tag {
+    background: var(--sage-light);
+    color: var(--accent);
+    border: 1px solid var(--sage);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .active-filter-tag:hover { background: var(--sage); color: white; }
+
+  .active-filter-tag .remove {
+    font-size: 13px;
+    line-height: 1;
+  }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--border-light);
+  }
+
+  .card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .card-grade-badge {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+    padding: 3px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .card-criteria {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  .criteria-badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .crit-A { background: #FDE8E0; color: #C0542A; }
+  .crit-B { background: #E0ECF8; color: #2A6EB0; }
+  .crit-C { background: #E2F5E2; color: #2A8C2A; }
+  .crit-D { background: #F5E8F0; color: #8C2A6E; }
+
+  .card-title {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.3;
+    letter-spacing: -0.2px;
+  }
+
+  .card-unit {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    font-weight: 400;
+    font-style: italic;
+  }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .tag {
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tag-type { background: var(--gold-light); color: #8A6A1A; border: 1px solid #E8D08A; }
+  .tag-atl { background: var(--lavender-light); color: #5A3A8A; border: 1px solid #C8B8E8; }
+  .tag-gc { background: var(--sky-light); color: #1A5A8A; border: 1px solid #9CCCE0; }
+  .tag-concept { background: var(--teal-light); color: #1A6A68; border: 1px solid #9CDCD8; }
+
+  .card-timeline {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .card-timeline .icon { font-size: 13px; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 80px 20px;
+    color: var(--ink-muted);
+  }
+
+  .empty-icon { font-size: 48px; margin-bottom: 16px; }
+
+  .empty-state h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .empty-state p { font-size: 14px; max-width: 320px; margin: 0 auto; }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(28,25,23,0.6);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+    backdrop-filter: blur(4px);
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--white);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 700px;
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: var(--shadow-lg);
+    transform: scale(0.96) translateY(10px);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    scrollbar-width: thin;
+  }
+
+  .modal-overlay.open .modal {
+    transform: scale(1) translateY(0);
+  }
+
+  .modal-header {
+    padding: 24px 28px 18px;
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    background: var(--white);
+    z-index: 2;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .modal-header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .modal-criteria { display: flex; gap: 6px; flex-wrap: wrap; }
+
+  .modal-close {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    color: var(--ink-muted);
+    transition: all 0.15s;
+    flex-shrink: 0;
+  }
+  .modal-close:hover { background: var(--ink); color: white; border-color: var(--ink); }
+
+  .modal-title {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.25;
+    letter-spacing: -0.4px;
+    margin-bottom: 5px;
+  }
+
+  .modal-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .meta-pill {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .modal-body {
+    padding: 22px 28px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .modal-section-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+
+  .modal-description {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.65;
+    background: var(--cream);
+    padding: 14px 16px;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .modal-field {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+
+  .modal-field-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 5px;
+  }
+
+  .modal-field-value {
+    font-size: 13.5px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+
+  .tasks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .task-item {
+    background: var(--cream);
+    border: 1px solid var(--border-light);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .task-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .task-text { font-size: 13.5px; color: var(--ink); line-height: 1.5; }
+  .task-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+
+  .criteria-strand {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 12px 14px;
+    border-left: 3px solid transparent;
+  }
+  .crit-strand-A { border-left-color: #E07040; }
+  .crit-strand-B { border-left-color: #4080C0; }
+  .crit-strand-C { border-left-color: #40A040; }
+  .crit-strand-D { border-left-color: #A040A0; }
+
+  .strand-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .strand-text { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border-light); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .card { animation: fadeIn 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-mark">A</div>
+    <div class="logo-text">Assessment<span>Library</span></div>
+  </div>
+  <div class="header-divider"></div>
+  <div class="header-subtitle">IB MYP & DP — Criteria-first assessment discovery</div>
+  <div class="header-right">
+    <button class="onboarding-toggle" id="onboardingToggle">
+      <span>✦</span> Getting Started Guide
+    </button>
+    <div class="search-wrap">
+      <span class="search-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </span>
+      <input class="search-input" type="text" placeholder="Search assessments..." id="searchInput">
+    </div>
+    <button class="btn btn-primary">+ New Assessment</button>
+  </div>
+</header>
+
+<!-- ONBOARDING BANNER -->
+<div class="onboarding-banner" id="onboardingBanner">
+  <div class="onboarding-inner">
+    <div>
+      <div class="onboarding-title">Teacher Onboarding & Library Adoption</div>
+      <div class="onboarding-subtitle">Everything you need to teach with IB clarity and confidence from day one.</div>
+      <div class="onboarding-pills">
+        <div class="onboarding-pill"><span class="pill-icon">🎯</span> Criteria-first browsing</div>
+        <div class="onboarding-pill"><span class="pill-icon">📚</span> IB framework alignment</div>
+        <div class="onboarding-pill"><span class="pill-icon">🛠</span> Ready-to-use & editable tasks</div>
+        <div class="onboarding-pill"><span class="pill-icon">⏱</span> Time-saving workflows</div>
+        <div class="onboarding-pill"><span class="pill-icon">🗺</span> ATL & Global Context mapping</div>
+        <div class="onboarding-pill"><span class="pill-icon">🌱</span> Starter & advanced pathways</div>
+        <div class="onboarding-pill"><span class="pill-icon">📝</span> Sample student work & moderation notes</div>
+        <div class="onboarding-pill"><span class="pill-icon">🤝</span> Designed for MYP & DP teachers</div>
+      </div>
+    </div>
+    <button class="onboarding-close" id="onboardingClose">✕</button>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-title">Filters</span>
+      <button class="clear-btn" id="clearBtn" onclick="clearAllFilters()">Clear all</button>
+    </div>
+
+    <!-- Subject -->
+    <div class="filter-group" id="fg-subject">
+      <div class="filter-label" onclick="toggleFilterGroup('subject')">Subject <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-subject"></div>
+    </div>
+
+    <!-- Grade -->
+    <div class="filter-group" id="fg-grade">
+      <div class="filter-label" onclick="toggleFilterGroup('grade')">Grade Level <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-grade"></div>
+    </div>
+
+    <!-- Assessment Type -->
+    <div class="filter-group" id="fg-type">
+      <div class="filter-label" onclick="toggleFilterGroup('type')">Assessment Type <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-type"></div>
+    </div>
+
+    <!-- Criteria -->
+    <div class="filter-group" id="fg-criteria">
+      <div class="filter-label" onclick="toggleFilterGroup('criteria')">Criteria <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-criteria"></div>
+    </div>
+
+    <!-- ATL Skills -->
+    <div class="filter-group" id="fg-atl">
+      <div class="filter-label" onclick="toggleFilterGroup('atl')">ATL Skills <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-atl"></div>
+    </div>
+
+    <!-- Global Context -->
+    <div class="filter-group" id="fg-gc">
+      <div class="filter-label" onclick="toggleFilterGroup('gc')">Global Context <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-gc"></div>
+    </div>
+
+    <!-- Key Concept -->
+    <div class="filter-group" id="fg-kc">
+      <div class="filter-label" onclick="toggleFilterGroup('kc')">Key Concept <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-kc"></div>
+    </div>
+
+    <!-- Timeline -->
+    <div class="filter-group" id="fg-timeline">
+      <div class="filter-label" onclick="toggleFilterGroup('timeline')">Timeline <span class="toggle-arrow">▼</span></div>
+      <div class="filter-options" id="fo-timeline"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="main-header">
+      <div class="results-info" id="resultsInfo">Loading...</div>
+    </div>
+    <div class="active-filters" id="activeFilters"></div>
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modalContent">
+    <!-- Filled by JS -->
+  </div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const assessments = [
+  {
+    id: 1,
+    title: "Narrative Voice: Lived Experience Writing",
+    subject: "Language & Literature",
+    grade: "Grade 8",
+    unit: "Voices & Identity",
+    assessmentType: "Written Task",
+    criteria: ["A", "C"],
+    strands: {
+      A: "Analysing the effects of language features on audience and purpose",
+      C: "Organising work using structural and linguistic features appropriate to the form"
+    },
+    atl: ["Communication", "Creative Thinking"],
+    keyConcept: "Identity",
+    relatedConcepts: ["Perspective", "Representation"],
+    globalContext: "Personal and Cultural Expression",
+    timeline: "3 weeks",
+    description: "Students craft a personal narrative drawing from lived experience or imagination, exploring how voice, perspective, and language choices shape identity on the page. They will experiment with structure, tone, and literary techniques to produce a polished, authentic narrative piece of 600–900 words.",
+    tasks: [
+      { label: "Formative", text: "Drafting exercise: Write an opening paragraph in three different narrative voices (first, second, third person). Class discussion of effect." },
+      { label: "Formative", text: "Peer feedback protocol using a structured scaffold around language choices and narrative arc." },
+      { label: "Summative", text: "Final personal narrative: 600–900 words with an annotated reflection explaining key language decisions." }
+    ],
+    rationale: "This task develops authentic student voice and builds foundational skills in literary craft. By connecting writing to identity, students engage with both the personal and the literary dimensions of Language & Literature.",
+    teacherNotes: "Ensure students have a pre-writing discussion about what 'authenticity' means in narrative. The reflection is essential — don't skip it. This task pairs well with published mentor texts from diverse authors."
+  },
+  {
+    id: 2,
+    title: "Formal Argumentation: Essay of Persuasion",
+    subject: "Language & Literature",
+    grade: "Grade 8",
+    unit: "Power of Language",
+    assessmentType: "Written Task",
+    criteria: ["B", "C"],
+    strands: {
+      B: "Using language to argue, persuade, and influence audience",
+      C: "Organising ideas clearly with appropriate formal conventions"
+    },
+    atl: ["Communication", "Critical Thinking"],
+    keyConcept: "Communication",
+    relatedConcepts: ["Argument", "Context"],
+    globalContext: "Fairness and Development",
+    timeline: "2 weeks",
+    description: "Students construct a formal argumentative essay responding to a real-world issue. They must take a clear position, build a logical case using evidence and rhetorical strategies, and demonstrate command of formal academic register.",
+    tasks: [
+      { label: "Formative", text: "PEEL paragraph practice: Write two body paragraphs on a given topic, focusing on evidence integration and counter-argument." },
+      { label: "Formative", text: "Analysis of a sample argumentative essay — identifying rhetorical devices, structure, and bias." },
+      { label: "Summative", text: "800–1000 word formal argumentative essay on a student-selected contemporary issue." }
+    ],
+    rationale: "Formal writing fluency is essential for MYP success. This task bridges personal opinion and academic discourse, teaching students to think critically and write persuasively in a structured format.",
+    teacherNotes: "Pre-teach the distinction between persuasion and manipulation. Students often need scaffolding on how to weave in evidence. Consider a structured 'fishbowl' debate before writing begins."
+  },
+  {
+    id: 3,
+    title: "Open Mic Performance: Spoken Word & Oral Craft",
+    subject: "Language & Literature",
+    grade: "Grade 8",
+    unit: "Voices & Identity",
+    assessmentType: "Oral Task",
+    criteria: ["D"],
+    strands: {
+      D: "Using language fluently and accurately in spoken form; using register and style appropriate to purpose and audience"
+    },
+    atl: ["Communication", "Self-Management"],
+    keyConcept: "Identity",
+    relatedConcepts: ["Voice", "Representation"],
+    globalContext: "Personal and Cultural Expression",
+    timeline: "2 weeks",
+    description: "Students write and perform an original spoken word piece (3–4 minutes) at a class 'Open Mic' event. The task assesses oral fluency, intentional use of register, and the ability to use performance elements — pacing, pause, tone, gesture — to communicate meaning.",
+    tasks: [
+      { label: "Formative", text: "Workshop: Listen to three professional spoken word poets. Discuss what makes oral delivery powerful. Students practise a short excerpt aloud." },
+      { label: "Summative", text: "Original 3–4 minute spoken word performance, followed by a 2-minute reflective Q&A with the teacher on language choices." }
+    ],
+    rationale: "Oral assessments are underused in MYP Language classes. This task provides a performance-based, culturally rich context for students to express identity while demonstrating command of spoken language craft.",
+    teacherNotes: "Create a supportive, low-stakes performance environment. Allow students to choose their own topic. Provide a clear rubric aligned to Criterion D strands before the task begins. Seating in a circle works well for the event."
+  },
+  {
+    id: 4,
+    title: "Ethical Dilemma Debate: Structured Academic Argument",
+    subject: "Language & Literature",
+    grade: "Grade 8",
+    unit: "Power of Language",
+    assessmentType: "Oral Task",
+    criteria: ["D"],
+    strands: {
+      D: "Using formal spoken register; communicating clearly structured arguments; responding thoughtfully to opposing views"
+    },
+    atl: ["Communication", "Critical Thinking", "Social Skills"],
+    keyConcept: "Communication",
+    relatedConcepts: ["Perspective", "Argument"],
+    globalContext: "Fairness and Development",
+    timeline: "1.5 weeks",
+    description: "Students engage in a structured academic debate on a chosen ethical dilemma relevant to their world. Working in small teams, they research, prepare, and deliver formal arguments, then respond to opposing views in a live cross-examination round.",
+    tasks: [
+      { label: "Formative", text: "Debate preparation workshop: Researching a position, structuring an argument, and practising rebuttals in pairs." },
+      { label: "Summative", text: "Formal team debate (3v3): 6-minute opening arguments, 3-minute rebuttals, 2-minute closing statements. Self-assessed with a teacher-scored rubric." }
+    ],
+    rationale: "Debate trains high-order thinking under pressure. Students must listen, respond, and articulate in real time — an essential oral skill rarely taught explicitly. The ethical dilemma context gives the task genuine stakes.",
+    teacherNotes: "Assign dilemma topics strategically — avoid personally sensitive areas. Film the debates for self-review. The structured GRASP format is an excellent pre-task scaffold for students unsure how to frame their argument."
+  },
+  {
+    id: 5,
+    title: "GRASP: Real-World Problem-Solving Task",
+    subject: "Language & Literature",
+    grade: "Grade 8",
+    unit: "Language in Society",
+    assessmentType: "Performance Task",
+    criteria: ["B", "D"],
+    strands: {
+      B: "Using language effectively for a defined real-world purpose and audience",
+      D: "Presenting information clearly and confidently in spoken form"
+    },
+    atl: ["Communication", "Research Skills", "Creative Thinking"],
+    keyConcept: "Communication",
+    relatedConcepts: ["Purpose", "Audience"],
+    globalContext: "Globalization and Sustainability",
+    timeline: "3 weeks",
+    description: "Students are given a GRASP scenario (Goal, Role, Audience, Situation, Product) and must produce a multimodal response: a campaign speech and a written media piece addressed to a real-world stakeholder. The scenario involves a local sustainability issue requiring communication strategy.",
+    tasks: [
+      { label: "Formative", text: "Analyse two model GRASP responses: identify how role, audience, and purpose shape language choices." },
+      { label: "Formative", text: "Draft written media piece for peer feedback using the GRASP context card." },
+      { label: "Summative", text: "Final written media piece (400–600 words) + live 3-minute GRASP speech in role, assessed on both Criterion B and D." }
+    ],
+    rationale: "GRASP tasks embed authentic real-world purpose into assessment, making language use genuinely communicative rather than artificial. The scenario model is highly adaptable across topics and units.",
+    teacherNotes: "The scenario card design matters — make it rich and contextual. Students often struggle with 'staying in role' in oral delivery. Provide a role card they can keep at their desk during the speech."
+  },
+  {
+    id: 6,
+    title: "Humorous Opinion Column: Satire & Wit",
+    subject: "Language & Literature",
+    grade: "Grade 10",
+    unit: "Seriously Funny",
+    assessmentType: "Written Task",
+    criteria: ["A", "C"],
+    strands: {
+      A: "Analysing how humour, irony, and satire function to comment on society",
+      C: "Writing in the style and conventions of a specific non-fiction form"
+    },
+    atl: ["Communication", "Creative Thinking", "Critical Thinking"],
+    keyConcept: "Creativity",
+    relatedConcepts: ["Humour", "Perspective", "Style"],
+    globalContext: "Identities and Relationships",
+    timeline: "2 weeks",
+    description: "Students write a 700-word opinion column in the style of a satirical journalist, using humour, irony, wit, and exaggeration to comment on a contemporary social issue. The task requires students to consciously deploy comic techniques studied in class.",
+    tasks: [
+      { label: "Formative", text: "Deconstruct three satirical columns: identify devices (hyperbole, irony, bathos, absurdism) and their social targets." },
+      { label: "Formative", text: "Write a 150-word satirical 'micro-column' in response to a class-chosen topic. Peer-reviewed." },
+      { label: "Summative", text: "700-word original opinion column + a 200-word commentary explaining techniques used and intended effect on reader." }
+    ],
+    rationale: "The 'Seriously Funny' unit explores humour as a serious intellectual tool. Writing in this form develops students' metalinguistic awareness — they must understand language deeply in order to play with it effectively.",
+    teacherNotes: "Read David Sedaris, Caitlin Moran, or early Dave Barry as mentor texts. Students often conflate 'funny' with 'silly' — emphasise that great satire makes a point. The commentary is essential for Criterion A evidence."
+  },
+  {
+    id: 7,
+    title: "Creative Response: Image as Narrative Prompt",
+    subject: "Language & Literature",
+    grade: "Grade 10",
+    unit: "Seriously Funny",
+    assessmentType: "Written Task",
+    criteria: ["A", "C"],
+    strands: {
+      A: "Interpreting visual stimulus and connecting to literary and language analysis",
+      C: "Producing creative writing that deliberately employs literary and stylistic techniques"
+    },
+    atl: ["Creative Thinking", "Communication"],
+    keyConcept: "Creativity",
+    relatedConcepts: ["Representation", "Tone"],
+    globalContext: "Personal and Cultural Expression",
+    timeline: "1.5 weeks",
+    description: "Students select one photograph from a curated set of absurd, humorous, or thought-provoking images and write a creative piece (600–800 words) in any form — short story, script, poem sequence, letter. The writing must demonstrate intentional use of humour, tone, or irony.",
+    tasks: [
+      { label: "Formative", text: "Image analysis: pairs write 'first response' observations, then reconstruct a fictional backstory for the image together." },
+      { label: "Summative", text: "600–800 word creative response with an attached author's note: 'What I wanted the reader to feel and how I achieved it.'" }
+    ],
+    rationale: "Visual stimuli break students out of formulaic writing patterns and activate genuine creativity. The open form encourages risk-taking and the author's note builds critical self-reflection.",
+    teacherNotes: "Curate the image set carefully — aim for images that are genuinely ambiguous or funny rather than literal or disturbing. Display the images on the classroom wall throughout the unit as a running 'gallery'."
+  },
+  {
+    id: 8,
+    title: "Podcast Script: Crafting Spoken Comedy",
+    subject: "Language & Literature",
+    grade: "Grade 10",
+    unit: "Seriously Funny",
+    assessmentType: "Media/Oral Task",
+    criteria: ["B", "D"],
+    strands: {
+      B: "Producing a script for a specific spoken purpose, audience, and format",
+      D: "Performing a scripted oral piece with deliberate use of timing, pause, and vocal delivery"
+    },
+    atl: ["Communication", "Creative Thinking", "Collaboration"],
+    keyConcept: "Creativity",
+    relatedConcepts: ["Humour", "Audience", "Context"],
+    globalContext: "Personal and Cultural Expression",
+    timeline: "2.5 weeks",
+    description: "Working in pairs, students write and record a 5–7 minute podcast episode in the style of a comedy or storytelling podcast. The script must use humour purposefully, demonstrate awareness of the podcast format, and be performed with clear oral craft. A self-reflection on creative choices is submitted alongside the recording.",
+    tasks: [
+      { label: "Formative", text: "Podcast analysis: deconstruct 2 podcast openings (e.g. No Such Thing As A Fish, Conan O'Brien). Identify structure, tone, host dynamic, and use of humour." },
+      { label: "Formative", text: "Write and record a 90-second 'cold open' for their podcast. Peer feedback using a listening guide." },
+      { label: "Summative", text: "Complete podcast episode script (5–7 min) + audio recording + individual written reflection on role, choices, and listener experience." }
+    ],
+    rationale: "Podcast production combines writing, oral performance, and media literacy in a genuinely contemporary format. Students develop collaborative writing skills alongside solo oral delivery skills assessed separately.",
+    teacherNotes: "Use Garageband, Audacity, or phone voice memos — don't let technology become the barrier. Have students storyboard the episode before scripting to avoid rambling. The reflection must be submitted individually."
+  },
+  {
+    id: 9,
+    title: "Argumentative Blog Post: Digital Discourse",
+    subject: "Language & Literature",
+    grade: "Grade 10",
+    unit: "Seriously Funny",
+    assessmentType: "Written Task",
+    criteria: ["B", "C"],
+    strands: {
+      B: "Arguing effectively in a digital blog format; adapting tone and register for online audience",
+      C: "Using structural and linguistic conventions of a blog post accurately"
+    },
+    atl: ["Communication", "Critical Thinking"],
+    keyConcept: "Communication",
+    relatedConcepts: ["Audience", "Style", "Context"],
+    globalContext: "Identities and Relationships",
+    timeline: "2 weeks",
+    description: "Students write a 500–700 word argumentative blog post on a topic related to the unit: what makes something 'seriously funny'? They must argue a clear position, using evidence from texts studied in class, while matching the informal-yet-pointed register of quality opinion blogging.",
+    tasks: [
+      { label: "Formative", text: "Read and annotate three blog posts with contrasting tones. Discuss: how does register affect credibility and persuasion in digital writing?" },
+      { label: "Summative", text: "500–700 word argumentative blog post, including a headline, subheadings if appropriate, and deliberate register choices." }
+    ],
+    rationale: "Blog writing develops students' ability to argue persuasively in authentic digital forms. The unit topic ('what is funny and why?') gives the task an unusual intellectual depth — students practise rigorous argument in an accessible format.",
+    teacherNotes: "Display exemplar blog posts on a class digital board (e.g. Google Sites). Remind students that 'conversational' does not mean unstructured. The best blogs are tightly argued and well-evidenced despite their accessible tone."
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+const state = {
+  search: '',
+  filters: {
+    subject: [],
+    grade: [],
+    type: [],
+    criteria: [],
+    atl: [],
+    gc: [],
+    kc: [],
+    timeline: []
+  }
+};
+
+// ============================================================
+// FILTER OPTIONS (derived from data)
+// ============================================================
+function getUnique(arr, key) {
+  const vals = new Set();
+  arr.forEach(a => {
+    const v = a[key];
+    if (Array.isArray(v)) v.forEach(x => vals.add(x));
+    else if (v) vals.add(v);
+  });
+  return [...vals].sort();
+}
+
+const filterDefs = [
+  { id: 'subject', key: 'subject', elId: 'fo-subject' },
+  { id: 'grade', key: 'grade', elId: 'fo-grade' },
+  { id: 'type', key: 'assessmentType', elId: 'fo-type' },
+  { id: 'criteria', key: 'criteria', elId: 'fo-criteria' },
+  { id: 'atl', key: 'atl', elId: 'fo-atl' },
+  { id: 'gc', key: 'globalContext', elId: 'fo-gc' },
+  { id: 'kc', key: 'keyConcept', elId: 'fo-kc' },
+  { id: 'timeline', key: 'timeline', elId: 'fo-timeline' }
+];
+
+// ============================================================
+// BUILD SIDEBAR
+// ============================================================
+function buildSidebar() {
+  filterDefs.forEach(def => {
+    const options = getUnique(assessments, def.key);
+    const el = document.getElementById(def.elId);
+    const count = options.length;
+
+    // Update label count
+    const label = el.closest('.filter-group').querySelector('.filter-label');
+    const arrow = label.querySelector('.toggle-arrow');
+    const countBadge = document.createElement('span');
+    countBadge.className = 'filter-count';
+    countBadge.textContent = count;
+    label.insertBefore(countBadge, arrow);
+
+    options.forEach(opt => {
+      const chip = document.createElement('label');
+      chip.className = 'filter-chip';
+      chip.dataset.filterId = def.id;
+      chip.dataset.value = opt;
+      chip.innerHTML = `
+        <input type="checkbox" value="${opt}">
+        <span class="chip-box"><span class="chip-check">✓</span></span>
+        <span>${opt}</span>
+      `;
+      chip.addEventListener('click', () => toggleFilter(def.id, opt, chip));
+      el.appendChild(chip);
+    });
+  });
+}
+
+function toggleFilterGroup(id) {
+  const fo = document.getElementById('fo-' + id);
+  const label = fo.previousElementSibling;
+  fo.classList.toggle('collapsed');
+  label.classList.toggle('collapsed');
+}
+
+// ============================================================
+// FILTER LOGIC
+// ============================================================
+function toggleFilter(filterId, value, chipEl) {
+  const arr = state.filters[filterId];
+  const idx = arr.indexOf(value);
+  if (idx === -1) {
+    arr.push(value);
+    chipEl.classList.add('selected');
+  } else {
+    arr.splice(idx, 1);
+    chipEl.classList.remove('selected');
+  }
+  updateClearBtn();
+  renderActiveFilters();
+  renderCards();
+}
+
+function clearAllFilters() {
+  Object.keys(state.filters).forEach(k => state.filters[k] = []);
+  document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('selected'));
+  state.search = '';
+  document.getElementById('searchInput').value = '';
+  updateClearBtn();
+  renderActiveFilters();
+  renderCards();
+}
+
+function removeFilter(filterId, value) {
+  const arr = state.filters[filterId];
+  const idx = arr.indexOf(value);
+  if (idx !== -1) arr.splice(idx, 1);
+  // uncheck in sidebar
+  document.querySelectorAll(`.filter-chip[data-filter-id="${filterId}"][data-value="${value}"]`)
+    .forEach(c => c.classList.remove('selected'));
+  updateClearBtn();
+  renderActiveFilters();
+  renderCards();
+}
+
+function updateClearBtn() {
+  const hasFilters = Object.values(state.filters).some(a => a.length > 0) || state.search;
+  document.getElementById('clearBtn').classList.toggle('visible', hasFilters);
+}
+
+function filterAssessments() {
+  return assessments.filter(a => {
+    // Search
+    if (state.search) {
+      const q = state.search.toLowerCase();
+      const searchable = [a.title, a.subject, a.unit, a.assessmentType, a.description, a.keyConcept, ...a.relatedConcepts].join(' ').toLowerCase();
+      if (!searchable.includes(q)) return false;
+    }
+    // Filters
+    const f = state.filters;
+    if (f.subject.length && !f.subject.includes(a.subject)) return false;
+    if (f.grade.length && !f.grade.includes(a.grade)) return false;
+    if (f.type.length && !f.type.includes(a.assessmentType)) return false;
+    if (f.criteria.length && !f.criteria.some(c => a.criteria.includes(c))) return false;
+    if (f.atl.length && !f.atl.some(c => a.atl.includes(c))) return false;
+    if (f.gc.length && !f.gc.includes(a.globalContext)) return false;
+    if (f.kc.length && !f.kc.includes(a.keyConcept)) return false;
+    if (f.timeline.length && !f.timeline.includes(a.timeline)) return false;
+    return true;
+  });
+}
+
+// ============================================================
+// RENDER ACTIVE FILTER TAGS
+// ============================================================
+function renderActiveFilters() {
+  const container = document.getElementById('activeFilters');
+  container.innerHTML = '';
+  const labelMap = {
+    subject: 'Subject', grade: 'Grade', type: 'Type',
+    criteria: 'Criteria', atl: 'ATL', gc: 'Context', kc: 'Concept', timeline: 'Timeline'
+  };
+  Object.entries(state.filters).forEach(([k, vals]) => {
+    vals.forEach(v => {
+      const tag = document.createElement('div');
+      tag.className = 'active-filter-tag';
+      tag.innerHTML = `<span>${labelMap[k]}: ${v}</span><span class="remove">×</span>`;
+      tag.addEventListener('click', () => removeFilter(k, v));
+      container.appendChild(tag);
+    });
+  });
+}
+
+// ============================================================
+// RENDER CARDS
+// ============================================================
+function renderCards() {
+  const grid = document.getElementById('cardsGrid');
+  const results = filterAssessments();
+  document.getElementById('resultsInfo').innerHTML = `<strong>${results.length}</strong> assessment${results.length !== 1 ? 's' : ''} found`;
+
+  if (results.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔍</div>
+        <h3>No assessments found</h3>
+        <p>Try adjusting your filters or search terms to discover more assessments in the library.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = '';
+  results.forEach((a, i) => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.animationDelay = `${i * 0.04}s`;
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-criteria">
+          ${a.criteria.map(c => `<span class="criteria-badge crit-${c}">${c}</span>`).join('')}
+        </div>
+        <span class="card-grade-badge">${a.grade}</span>
+      </div>
+      <div>
+        <div class="card-title">${a.title}</div>
+        <div class="card-unit">${a.unit}</div>
+      </div>
+      <div class="card-tags">
+        <span class="tag tag-type">📄 ${a.assessmentType}</span>
+        ${a.atl.slice(0,2).map(t => `<span class="tag tag-atl">◈ ${t}</span>`).join('')}
+        <span class="tag tag-gc">🌍 ${a.globalContext.split(' ')[0]}…</span>
+      </div>
+      <div class="card-timeline">
+        <span class="icon">⏱</span>
+        <span>${a.timeline}</span>
+        <span style="margin-left:auto;font-size:11px;color:var(--ink-light);">${a.tasks.length} task${a.tasks.length !== 1 ? 's' : ''}</span>
+      </div>
+    `;
+    card.addEventListener('click', () => openModal(a));
+    grid.appendChild(card);
+  });
+}
+
+// ============================================================
+// MODAL
+// ============================================================
+function openModal(a) {
+  const modal = document.getElementById('modalContent');
+  const criteriaColors = { A: 'crit-A', B: 'crit-B', C: 'crit-C', D: 'crit-D' };
+  const strandColors = { A: 'crit-strand-A', B: 'crit-strand-B', C: 'crit-strand-C', D: 'crit-strand-D' };
+
+  modal.innerHTML = `
+    <div class="modal-header">
+      <div class="modal-header-top">
+        <div class="modal-criteria">
+          ${a.criteria.map(c => `<span class="criteria-badge ${criteriaColors[c]}">${c}</span>`).join('')}
+        </div>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-title">${a.title}</div>
+      <div class="modal-meta">
+        <span class="meta-pill">📚 ${a.subject}</span>
+        <span class="meta-pill">${a.grade}</span>
+        <span class="meta-pill">📂 ${a.unit}</span>
+        <span class="meta-pill">📄 ${a.assessmentType}</span>
+        <span class="meta-pill">⏱ ${a.timeline}</span>
+      </div>
+    </div>
+    <div class="modal-body">
+
+      <div>
+        <div class="modal-section-title">Overview</div>
+        <div class="modal-description">${a.description}</div>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-field">
+          <div class="modal-field-label">Key Concept</div>
+          <div class="modal-field-value">${a.keyConcept}</div>
+        </div>
+        <div class="modal-field">
+          <div class="modal-field-label">Related Concepts</div>
+          <div class="modal-field-value">${a.relatedConcepts.join(', ')}</div>
+        </div>
+        <div class="modal-field">
+          <div class="modal-field-label">Global Context</div>
+          <div class="modal-field-value">${a.globalContext}</div>
+        </div>
+        <div class="modal-field">
+          <div class="modal-field-label">ATL Focus</div>
+          <div class="modal-tags">${a.atl.map(t => `<span class="tag tag-atl">◈ ${t}</span>`).join('')}</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="modal-section-title">Criteria & Strands</div>
+        ${a.criteria.map(c => `
+          <div class="criteria-strand ${strandColors[c]}" style="margin-bottom:8px;">
+            <div class="strand-title">
+              <span class="criteria-badge ${criteriaColors[c]}" style="width:22px;height:22px;font-size:11px;">${c}</span>
+              Criterion ${c}
+            </div>
+            <div class="strand-text">${a.strands[c]}</div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div>
+        <div class="modal-section-title">Tasks</div>
+        <div class="tasks-list">
+          ${a.tasks.map(t => `
+            <div class="task-item">
+              <div class="task-dot"></div>
+              <div>
+                <div class="task-label">${t.label}</div>
+                <div class="task-text">${t.text}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="modal-grid">
+        <div class="modal-field" style="grid-column:1/-1;">
+          <div class="modal-field-label">Rationale</div>
+          <div class="modal-field-value" style="font-weight:400;line-height:1.6;">${a.rationale}</div>
+        </div>
+        <div class="modal-field" style="grid-column:1/-1;">
+          <div class="modal-field-label">Teacher Notes</div>
+          <div class="modal-field-value" style="font-weight:400;line-height:1.6;">${a.teacherNotes}</div>
+        </div>
+      </div>
+
+    </div>
+  `;
+
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+// ============================================================
+// ONBOARDING
+// ============================================================
+document.getElementById('onboardingClose').addEventListener('click', () => {
+  document.getElementById('onboardingBanner').classList.add('collapsed');
+  document.getElementById('onboardingToggle').classList.add('show');
+});
+
+document.getElementById('onboardingToggle').addEventListener('click', () => {
+  document.getElementById('onboardingBanner').classList.remove('collapsed');
+  document.getElementById('onboardingToggle').classList.remove('show');
+});
+
+// ============================================================
+// SEARCH
+// ============================================================
+document.getElementById('searchInput').addEventListener('input', e => {
+  state.search = e.target.value.trim();
+  updateClearBtn();
+  renderCards();
+});
+
+// ============================================================
+// INIT
+// ============================================================
+buildSidebar();
+renderCards();
+</script>
+</body>
+</html>
